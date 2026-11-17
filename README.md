@@ -7,13 +7,13 @@
 应用内打开「插件 → 添加插件」，填：
 
 ```
-github:heinrich0505/dsh-theme-material
+dsh-theme-material
 ```
 
 装好按提示刷新窗口。网页端 profile 也可以用命令行：
 
 ```sh
-dsh plugin --profile web add github:heinrich0505/dsh-theme-material
+dsh plugin --profile web add dsh-theme-material
 ```
 
 ## 换主题
