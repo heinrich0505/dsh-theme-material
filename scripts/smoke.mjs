@@ -4,7 +4,7 @@
  * 验的是外壳与用户真正会在意的事：
  *   1. `window.__ModuleLoader__.load({ id, factory })` 的契约对得上；
  *   2. factory 返回 `{ name, inject, apply }`，`inject` 为空（否则会卡住外壳注入链）；
- *   3. 每种情况都把 126 个 token 以 `{ light, dark }` 一对字符串交出去；
+ *   3. 每种情况都把全部 token 以 `{ light, dark }` 一对字符串交出去；
  *   4. **不能自激**：外壳 presenter 的 `body.setAttribute('data-ds-dark-theme','')`
  *      即使值没变也会投递 mutation 记录；插件若因此在每次重绘时重新注册 token
  *      就会死循环（0.2.1 真实事故：单核 100%、内存 15GB）；
@@ -21,6 +21,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
+import { TOKEN_NAMES } from '../src/tokens.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const bundlePath = process.env.DSH_THEME_CLIENT ?? join(root, 'client.js')
@@ -317,13 +318,13 @@ function createHarness(config) {
   return { label: config.label, mod, windowStub, document, body, html, created, state, cleanups, store }
 }
 
-/** 校验一份 token 层：126 个键，每个值都是成对的非空字符串。 */
+/** 校验一份 token 层：契约里每个键都在，且值都是成对的非空字符串。 */
 function checkLayer(harness, label) {
   const captured = harness.state.captured
   ok(captured !== null, `${harness.label}/${label}：没有调用 overrideTokens`)
   if (captured === null) return
   const names = Object.keys(captured)
-  ok(names.length === 126, `${harness.label}/${label}：token 数是 ${names.length}，应为 126`)
+  ok(names.length === TOKEN_NAMES.length, `${harness.label}/${label}：token 数是 ${names.length}，应为 ${TOKEN_NAMES.length}`)
   for (const [name, pair] of Object.entries(captured)) {
     if (pair === null || typeof pair !== 'object' || typeof pair === 'string') {
       failures.push(`${harness.label}/${label}：${name} 不是 { light, dark } 对象`)
@@ -470,6 +471,6 @@ if (failures.length > 0) {
   process.exit(1)
 }
 console.log(
-  '主要流程检查通过：加载器契约 / factory 形状 / 126 token 成对 / 不会重复注册（按真实语义改的测试环境）/ ' +
+  `主要流程检查通过：加载器契约 / factory 形状 / ${TOKEN_NAMES.length} token 成对 / 不会重复注册（按真实语义改的测试环境）/ ` +
     '外观跟随皮肤（含无 setTheme 退化）/ 设置行插槽注册与色卡点击 / 卸载清理',
 )

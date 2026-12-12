@@ -15,3 +15,6 @@ project_memory/
 .DS_Store
 Thumbs.db
 *.log
+
+# 旧的坏仓库留档，不进版本库
+.git.broken-*/

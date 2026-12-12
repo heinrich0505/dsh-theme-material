@@ -1,5 +1,5 @@
 /**
- * 推导：10 个输入色 -> 外壳读取的 126 个配色 token。
+ * 推导：10 个输入色 -> 外壳读取的 162 个配色 token。
  *
  * 规则按"角色"写，不写死颜色，所以每套皮肤都继承同一套对比度行为：
  * 正文对页面、强调色当文字、按钮文字压在填充上，达不到门槛就往黑/白推，
@@ -68,6 +68,24 @@ export function deriveTokens(palette, options) {
   const illoBacking = dark ? mix(bg, '#000000', 0.2) : mix(bg, ink, 0.04)
   const illoSurface = dark ? mix(bg, ink, 0.12) : '#FFFFFF'
 
+  // 悬浮卡：比普通浮层再抬一档的底色，配反色文字（和 tooltip/toast 一个路子）。
+  const hovercardBg = dark ? mix(layer3, '#ffffff', 0.1) : mix(layer3, '#000000', 0.04)
+  const hovercardInk = ensureContrast(primary, hovercardBg, 7)
+  const hovercardLabel2 = ensureContrast(secondary, hovercardBg, 4.5)
+  const hovercardLabel3 = ensureContrast(tertiary, hovercardBg, 3)
+
+  // 侧栏玻璃与光晕：Material 是"平"的，不用原厂那层固定蓝紫渐变，
+  // 改成主题自己强调色的极淡叠加；不透明度压得很低，只在浅色侧留一点层次。
+  const glass = (amount) => (flat ? alpha(accent2, amount) : alpha(accent2, amount * 0.6))
+  const wash = (amount) => alpha(accent2, amount)
+
+  // JSON 语法色是约定的固定色板，不跟主题强调色走：染了反而难读。
+  const json = dark
+    ? { hover: '#3c40430a', icon: '#9aa0a6', keyword: '#99c8ff', number: '#99c8ff',
+        property: '#5db0d7', punctuation: '#e8eaed', string: '#f28b82' }
+    : { hover: '#e8eaed0d', icon: '#5f6368', keyword: '#1c00cf', number: '#1c00cf',
+        property: '#881391', punctuation: '#202124', string: '#c41a16' }
+
   /** @type {Record<string, string>} */
   const tokens = {
     '--dsw-alias-bg-base': bg,
@@ -91,6 +109,7 @@ export function deriveTokens(palette, options) {
     '--dsw-alias-label-primary-dimmed': mix(primary, bg, 0.12),
     '--dsw-alias-label-primary-foreground': onAccentSafe,
     '--dsw-alias-label-primary-inverted': onAccentSafe,
+    '--dsw-alias-label-on-color': onAccentSafe,
     '--dsw-alias-label-secondary': secondary,
     '--dsw-alias-label-tertiary': tertiary,
     '--dsw-alias-label-caption': caption,
@@ -106,6 +125,7 @@ export function deriveTokens(palette, options) {
     '--dsw-alias-border-l2-darkmode-thin': stroke(0.1),
     '--dsw-alias-border-l3': stroke(0.16),
     '--dsw-alias-border-l4': stroke(0.24),
+    '--dsw-alias-border-selected': accentText,
     '--dsw-alias-border-inverted': alpha(dark ? '#ffffff' : '#000000', 0.06),
     '--dsw-alias-border-inverted2': alpha(dark ? '#ffffff' : '#000000', 0.09),
 
@@ -151,6 +171,13 @@ export function deriveTokens(palette, options) {
     '--dsw-alias-button-tool-bar-fill-invisible': alpha(ink, dark ? 0.22 : 0.28),
     '--dsw-alias-button-tool-bar-hover': alpha(ink, dark ? 0.62 : 0.7),
 
+    '--dsw-alias-card-fill': layer2,
+    '--dsw-alias-card-fill-hover': layer3,
+    '--dsw-alias-card-tile-fill': alpha(dark ? '#ffffff' : '#000000', dark ? 0.05 : 0.03),
+    '--dsw-alias-chart-messages': accentText,
+    '--dsw-alias-chart-system': secondary,
+    '--dsw-alias-chart-tools': accent2,
+
     '--dsw-alias-markdown-citation': subtle(0.045),
     '--dsw-alias-markdown-code-block': subtle(0.055),
     '--dsw-alias-markdown-code-block-banner': subtle(0.03),
@@ -177,6 +204,21 @@ export function deriveTokens(palette, options) {
     '--dsw-alias-file-diff-deleted-gutter': alpha(error, dark ? 0.09 : 0.06),
     '--dsw-alias-file-diff-deleted-marker': error,
 
+    '--dsw-alias-hovercard-bg': hovercardBg,
+    '--dsw-alias-hovercard-label-primary': hovercardInk,
+    '--dsw-alias-hovercard-label-secondary': hovercardLabel2,
+    '--dsw-alias-hovercard-label-tertiary': hovercardLabel3,
+    '--dsw-alias-hovercard-state-done': done,
+    '--dsw-alias-hovercard-state-error': error,
+
+    '--dsw-alias-json-tree-hover': json.hover,
+    '--dsw-alias-json-tree-icon': json.icon,
+    '--dsw-alias-json-tree-keyword': json.keyword,
+    '--dsw-alias-json-tree-number': json.number,
+    '--dsw-alias-json-tree-property': json.property,
+    '--dsw-alias-json-tree-punctuation': json.punctuation,
+    '--dsw-alias-json-tree-string': json.string,
+
     '--dsw-alias-illustration-background': bg,
     '--dsw-alias-illustration-backing': illoBacking,
     '--dsw-alias-illustration-surface': illoSurface,
@@ -187,8 +229,11 @@ export function deriveTokens(palette, options) {
     '--dsw-alias-switch-thumb': dark ? mix(plate, '#ffffff', 0.55) : '#ffffff',
     '--dsw-alias-toast-bg': layer3,
     '--dsw-alias-toast-label': primary,
+    '--dsw-alias-toast-action': accentText,
     '--dsw-alias-tooltip-bg': layer3,
     '--dsw-alias-tooltip-key-bg': mix(layer3, '#ffffff', dark ? 0.14 : 0.5),
+    '--dsw-alias-tooltip-label': onAccentSafe,
+    '--dsw-alias-trajectory-accent': accentText,
 
     '--dsw-alias-settings-card-fill': layer2,
     '--dsw-alias-settings-card-stroke': stroke(0.12),
@@ -211,7 +256,19 @@ export function deriveTokens(palette, options) {
     '--dsw-specific-login-input': dark ? mix(plate, '#000000', 0.18) : mix(bg, ink, 0.035),
     '--dsw-specific-bubble': mix(layer2, accentText, 0.04),
     '--dsw-specific-bubble-highlight': alpha(accentText, (dark ? 0.14 : 0.1) * tint),
+    '--dsw-specific-file-upload-track': alpha(ink, dark ? 0.08 : 0.06),
+    '--dsw-specific-guide-hero': dark ? mix(plate, '#ffffff', 0.08) : mix(bg, ink, 0.04),
     '--dsw-specific-tip': layer3,
+    '--dsw-specific-sidebar-right-flash': accentText,
+    '--dsw-specific-sidebar-glass-fill': glass(dark ? 0.08 : 0.16),
+    '--dsw-specific-sidebar-glass-hover': glass(dark ? 0.14 : 0.28),
+    '--dsw-specific-sidebar-glass-collapsed-fill': glass(dark ? 0.04 : 0.1),
+    '--dsw-specific-sidebar-glass-collapsed-hover': glass(dark ? 0.1 : 0.2),
+    '--dsw-specific-sidebar-tint': wash(dark ? 0.05 : 0.08),
+    '--dsw-specific-sidebar-wash-top': wash(dark ? 0.06 : 0.1),
+    '--dsw-specific-sidebar-wash-bottom': wash(dark ? 0.05 : 0.08),
+    '--dsw-specific-sidebar-wash-top-clear': wash(0),
+    '--dsw-specific-sidebar-wash-bottom-clear': wash(0),
   }
 
   // 列表就是契约：外壳读的 token 一个都不能丢。

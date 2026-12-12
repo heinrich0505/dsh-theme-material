@@ -1,16 +1,10 @@
 /**
- * 当前 Web 外壳真正读取的全部配色 token（126 个），取自
- * `@deepseek-ai/dsh-client-ui-theme` 0.2.2-alpha.2 里 `design-platform.css`
- * 的声明：114 个 `--dsw-alias-*`、10 个 `--dsw-specific-*`，以及
- * `--dsw-menu-surface-fill` 和 `--dsw-menu-backdrop-filter`。
- *
- * 单子比 dsh-theme-atlas 的 119 个多 8 个：`illustration-*` 六件套、
- * `state-done-primary`、`menu-backdrop-filter`。少一个已废弃的
- * `--dsw-specific-sidebar-nav-item-hover`（0.2.2 的外壳不再声明它）。
+ * 当前 Web 外壳真正读取的全部配色 token（162 个），取自
+ * `@deepseek-ai/dsh-client-ui-theme` 0.3 里 `design-platform.css`
+ * 的声明。其中 `--dsw-alias-*`、`--dsw-specific-*` 与 `--dsw-menu-*`
+ * 三类由主题接管；字体、圆角、阴影、static-* 调色板不由主题修改。
  *
  * 这份列表是硬契约：推导漏一个或凭空多一个，`npm run verify` 直接失败。
- * 字体、圆角、阴影、static-* 调色板不在此列——它们不是别名色彩 token，
- * 主题不该动。
  */
 export const TOKEN_NAMES = Object.freeze([
   '--dsw-alias-bg-base',
@@ -35,6 +29,7 @@ export const TOKEN_NAMES = Object.freeze([
   '--dsw-alias-border-l2-darkmode-thin',
   '--dsw-alias-border-l3',
   '--dsw-alias-border-l4',
+  '--dsw-alias-border-selected',
   '--dsw-alias-brand-primary',
   '--dsw-alias-brand-primary-invert',
   '--dsw-alias-brand-primary-new-colorprimary-new-color',
@@ -54,6 +49,12 @@ export const TOKEN_NAMES = Object.freeze([
   '--dsw-alias-button-tool-bar-fill',
   '--dsw-alias-button-tool-bar-fill-invisible',
   '--dsw-alias-button-tool-bar-hover',
+  '--dsw-alias-card-fill',
+  '--dsw-alias-card-fill-hover',
+  '--dsw-alias-card-tile-fill',
+  '--dsw-alias-chart-messages',
+  '--dsw-alias-chart-system',
+  '--dsw-alias-chart-tools',
   '--dsw-alias-code-diff-added',
   '--dsw-alias-code-diff-deleted',
   '--dsw-alias-file-diff-added-bg',
@@ -62,6 +63,12 @@ export const TOKEN_NAMES = Object.freeze([
   '--dsw-alias-file-diff-deleted-bg',
   '--dsw-alias-file-diff-deleted-gutter',
   '--dsw-alias-file-diff-deleted-marker',
+  '--dsw-alias-hovercard-bg',
+  '--dsw-alias-hovercard-label-primary',
+  '--dsw-alias-hovercard-label-secondary',
+  '--dsw-alias-hovercard-label-tertiary',
+  '--dsw-alias-hovercard-state-done',
+  '--dsw-alias-hovercard-state-error',
   '--dsw-alias-illustration-background',
   '--dsw-alias-illustration-backing',
   '--dsw-alias-illustration-detail',
@@ -73,11 +80,19 @@ export const TOKEN_NAMES = Object.freeze([
   '--dsw-alias-interactive-bg-hover-accent',
   '--dsw-alias-interactive-bg-hover-danger',
   '--dsw-alias-interactive-bg-hover-solid',
+  '--dsw-alias-json-tree-hover',
+  '--dsw-alias-json-tree-icon',
+  '--dsw-alias-json-tree-keyword',
+  '--dsw-alias-json-tree-number',
+  '--dsw-alias-json-tree-property',
+  '--dsw-alias-json-tree-punctuation',
+  '--dsw-alias-json-tree-string',
   '--dsw-alias-label-caption',
   '--dsw-alias-label-deep-diving',
   '--dsw-alias-label-deep-diving-shimmer',
   '--dsw-alias-label-dimmed',
   '--dsw-alias-label-document-preview',
+  '--dsw-alias-label-on-color',
   '--dsw-alias-label-primary',
   '--dsw-alias-label-primary-bluish',
   '--dsw-alias-label-primary-dimmed',
@@ -121,22 +136,37 @@ export const TOKEN_NAMES = Object.freeze([
   '--dsw-alias-state-warn-secondary',
   '--dsw-alias-state-warn-tertiary',
   '--dsw-alias-switch-thumb',
+  '--dsw-alias-toast-action',
   '--dsw-alias-toast-bg',
   '--dsw-alias-toast-label',
   '--dsw-alias-tooltip-bg',
   '--dsw-alias-tooltip-key-bg',
+  '--dsw-alias-tooltip-label',
+  '--dsw-alias-trajectory-accent',
   '--dsw-alias-turn-trigger-bg',
   '--dsw-alias-turn-trigger-bg-hover',
   '--dsw-menu-backdrop-filter',
   '--dsw-menu-surface-fill',
   '--dsw-specific-bubble',
   '--dsw-specific-bubble-highlight',
+  '--dsw-specific-file-upload-track',
+  '--dsw-specific-guide-hero',
   '--dsw-specific-input-major',
   '--dsw-specific-login-input',
   '--dsw-specific-menu',
   '--dsw-specific-selector',
   '--dsw-specific-sidebar-fill',
+  '--dsw-specific-sidebar-glass-collapsed-fill',
+  '--dsw-specific-sidebar-glass-collapsed-hover',
+  '--dsw-specific-sidebar-glass-fill',
+  '--dsw-specific-sidebar-glass-hover',
   '--dsw-specific-sidebar-nav-item-active',
   '--dsw-specific-sidebar-nav-item-active-accent',
+  '--dsw-specific-sidebar-right-flash',
+  '--dsw-specific-sidebar-tint',
+  '--dsw-specific-sidebar-wash-bottom',
+  '--dsw-specific-sidebar-wash-bottom-clear',
+  '--dsw-specific-sidebar-wash-top',
+  '--dsw-specific-sidebar-wash-top-clear',
   '--dsw-specific-tip',
 ])
