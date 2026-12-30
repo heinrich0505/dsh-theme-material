@@ -1,6 +1,6 @@
 {
   "name": "dsh-theme-material",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "Theme skins for the DeepSeek Harness Web GUI — one token engine derives the 162 --dsw-* color tokens per appearance from ten inputs, light and dark, switched in-app. Eight skins: Material Palenight/Ocean/Darker/Lighter, Catppuccin Latte, Vitesse Light, Snazzy Light, GitHub Light Gray.",
   "type": "module",
   "license": "MIT",
@@ -44,10 +44,10 @@
       "immediately": true
     },
     "engines": {
-      "dsh": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.2-alpha.2 <0.3.0-0 || >=0.2.3-alpha.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
+      "dsh": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.2-alpha.2 <0.3.0-0 || >=0.2.3-alpha.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0 || >=0.4.1-alpha.1 <0.5.0-0"
     },
     "compatibility": {
-      "dsh": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.2-alpha.2 <0.3.0-0 || >=0.2.3-alpha.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
+      "dsh": ">=0.2.0-rc.1 <0.3.0-0 || >=0.2.2-alpha.2 <0.3.0-0 || >=0.2.3-alpha.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0 || >=0.4.1-alpha.1 <0.5.0-0",
       "platform": [
         "web"
       ]
